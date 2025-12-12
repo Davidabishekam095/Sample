@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="David Restaurant Billing System - Manage your restaurant menu, orders, and sales">
+    <meta name="author" content="David Restaurant">
+    <link rel="canonical" href="https://www.davidrestaurant.com/">
+    <title>David Restaurant - Billing System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🍽️ Restaurant Billing System</h1>
+            <div class="header-buttons">
+                <button class="btn btn-primary" onclick="openManageMenu()">Manage Menu</button>
+                <button class="btn btn-secondary" onclick="openSalesReport()">Sales Report</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Menu Section -->
+            <section class="menu-section">
+                <h2>Menu</h2>
+                <div id="menu-grid" class="menu-grid">
+                    <!-- Menu items will be dynamically inserted here -->
+                </div>
+            </section>
+
+            <!-- Cart Section -->
+            <aside class="cart-section">
+                <h2>Cart</h2>
+                <div id="cart-items" class="cart-items">
+                    <p class="empty-cart">Your cart is empty</p>
+                </div>
+                <div class="cart-footer">
+                    <div class="cart-total">
+                        <strong>Total: ₹<span id="cart-total">0</span></strong>
+                    </div>
+                    <div class="cart-actions">
+                        <button class="btn btn-danger" onclick="clearCart()">Clear Cart</button>
+                        <button class="btn btn-info" onclick="generateInvoice()">Generate Invoice</button>
+                        <button class="btn btn-primary" onclick="showPaymentQR()">Pay Now</button>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Manage Menu Modal -->
+    <div id="manage-menu-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeManageMenu()">&times;</span>
+            <h2>Manage Menu</h2>
+            <div class="menu-management">
+                <button class="btn btn-primary" onclick="openAddMenuItem()">Add New Item</button>
+                <div id="menu-list" class="menu-list">
+                    <!-- Menu items for management will be shown here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Menu Item Modal -->
+    <div id="menu-item-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeMenuItemModal()">&times;</span>
+            <h2 id="menu-item-modal-title">Add Menu Item</h2>
+            <form id="menu-item-form" onsubmit="saveMenuItem(event)">
+                <div class="form-group">
+                    <label for="item-name">Item Name:</label>
+                    <input type="text" id="item-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="item-price">Price (₹):</label>
+                    <input type="number" id="item-price" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="item-image">Image URL:</label>
+                    <input type="text" id="item-image" placeholder="Enter image URL or leave empty for default">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeMenuItemModal()">Cancel</button>
+                </div>
+                <input type="hidden" id="item-id">
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment QR Modal -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePaymentModal()">&times;</span>
+            <h2>Payment</h2>
+            <div class="payment-content">
+                <div id="qr-code" class="qr-code">
+                    <!-- QR code will be generated here -->
+                </div>
+                <p style="margin-top: 15px; color: #666;">Open PhonePe app and scan the QR code above</p>
+                <div class="payment-actions">
+                    <button class="btn btn-success" onclick="processPayment()">Confirm Payment</button>
+                    <button class="btn btn-secondary" onclick="closePaymentModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sales Report Modal -->
+    <div id="sales-report-modal" class="modal">
+        <div class="modal-content large-modal">
+            <span class="close" onclick="closeSalesReport()">&times;</span>
+            <h2>Sales Report</h2>
+            <div class="report-filters">
+                <button class="btn btn-primary" onclick="showTodayReport()">Today</button>
+                <label for="report-month">Month:</label>
+                <input type="month" id="report-month" onchange="generateSalesReport()">
+                <button class="btn btn-info" onclick="exportSalesReportPDF()">Export PDF</button>
+            </div>
+            <div id="sales-report-content" class="sales-report-content">
+                <!-- Sales report will be displayed here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Bill Template (Hidden) -->
+    <div id="print-bill" class="print-bill" style="display: none;">
+        <div class="bill-header">
+            <h2>Restaurant Bill</h2>
+            <p id="bill-date"></p>
+        </div>
+        <div id="bill-items"></div>
+        <div class="bill-footer">
+            <div class="bill-total">
+                <strong>Total: ₹<span id="bill-total-amount"></span></strong>
+            </div>
+            <p>Thank you for your visit!</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
